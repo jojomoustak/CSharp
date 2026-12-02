@@ -1,10 +1,43 @@
 ﻿@page "/"
-
-<PageTitle>Home</PageTitle>
-
-<body class="bg-black flex justify-center">
-    <h1 class="text-blue-400 text-3xl">Hello, world!</h1>
-</body>
+@rendermode InteractiveServer
 
 
+<PageTitle>GuessGame</PageTitle>
 
+<div class="bg-black min-h-screen flex justify-center items-center flex-col">
+    
+    <button @onclick="ChangeCorrectNumber" class="bg-blue-400 cursor-pointer border-4 active:border-white rounded-2xl w-60 h-30 m-10 hover:opacity-50 transition duration-200">Click me!</button>
+    <p class="text-8xl text-white">Secret Number: @correctNumber</p>
+
+    <button @onclick="Guess" class="bg-blue-400 cursor-pointer border-4 active:border-white rounded-2xl w-60 h-30 m-10 hover:opacity-50 transition duration-200">@hint</button>
+
+    <input type="number" @bind="number" class="bg-amber-400 w-30 h-10 text-center rounded-4xl"/>
+</div>
+
+@code {
+    private int correctNumber = Random.Shared.Next(1,101);
+    private int number = 0;
+    private string hint = "Guess!";
+
+    private void Guess()
+    {
+        if (number < correctNumber)
+        {
+            hint = "Higher!";
+        } else if (number > correctNumber)
+        {
+            hint = "Lower!";
+        } else
+        {
+            hint = "Congrats!";
+        }
+    }
+
+    private void ChangeCorrectNumber()
+    {
+        correctNumber = Random.Shared.Next(1,101);
+
+        number = 0;
+        hint = "Guess!";
+    }
+}
