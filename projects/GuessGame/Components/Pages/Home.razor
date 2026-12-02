@@ -6,7 +6,7 @@
 
 <div class="bg-black min-h-screen flex justify-center items-center flex-col">
     
-    <button @onclick="ChangeCorrectNumber" class="bg-blue-400 cursor-pointer border-4 active:border-white rounded-2xl w-60 h-30 m-10 hover:opacity-50 transition duration-200">Click me!</button>
+    <button @onclick="ChangeCorrectNumber" class="bg-blue-400 cursor-pointer border-4 active:border-white rounded-2xl w-60 h-30 m-10 hover:opacity-50 transition duration-200">New Game</button>
     <p class="text-8xl text-white">Secret Number: @correctNumber</p>
 
     <button @onclick="Guess" class="bg-blue-400 cursor-pointer border-4 active:border-white rounded-2xl w-60 h-30 m-10 hover:opacity-50 transition duration-200">@hint</button>
@@ -18,9 +18,18 @@
     private int correctNumber = Random.Shared.Next(1,101);
     private int number = 0;
     private string hint = "Guess!";
+    private int tries = 0;
+    private bool won = false;
 
     private void Guess()
     {
+        if (won)
+        {
+            return;
+        }
+
+        tries++;
+
         if (number < correctNumber)
         {
             hint = "Higher!";
@@ -29,7 +38,8 @@
             hint = "Lower!";
         } else
         {
-            hint = "Congrats!";
+            hint = $"Congrats! {tries} tries!";
+            won = true;
         }
     }
 
@@ -37,6 +47,8 @@
     {
         correctNumber = Random.Shared.Next(1,101);
 
+        won = false;
+        tries = 0;
         number = 0;
         hint = "Guess!";
     }
