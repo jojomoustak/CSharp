@@ -12,15 +12,14 @@
     <div class="-translate-y-50 -translate-x-100 flex gap-20">
         <input type="text" class="bg-white rounded-4xl w-70 h-20 text-3xl text-center outline-none" @bind="newTask"/>
         <button @onclick="AddTask" class="cursor-pointer rounded-4xl w-70 h-20 bg-white text-3xl">Add</button>
+        <button @onclick="ClearList" class="cursor-pointer rounded-4xl w-70 h-20 bg-white text-3xl absolute translate-y-30">Clear list</button>
     </div>
     
-    <ul class="absolute flex flex-col translate-y-20 translate-x-127 text-center">
-        <div class="overflow-scroll border-red-50 border-2 w-100 h-100 overflow-x-hidden scrollbar-none">
+    <ul class="absolute flex flex-col translate-y-20 overflow-scroll translate-x-127 text-center w-100 h-100 overflow-x-hidden scrollbar-none">
             @for (int i=0; i<tasks.Count; i++)
             {
                 <li class="text-4xl m-2">@tasks[i]</li>
             }
-        </div>
     </ul>
 
 </div>
@@ -38,5 +37,10 @@
 
         tasks.Add(newTask);
         newTask = "";
+    }
+
+    void ClearList()
+    {
+        tasks.Clear();
     }
 }
