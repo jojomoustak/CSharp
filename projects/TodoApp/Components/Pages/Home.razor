@@ -1,0 +1,42 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>TodoApp</PageTitle>
+
+<div class="min-h-screen bg-blue-300 flex flex-col justify-around items-center">
+    <div class="flex flex-row justify-around gap-150">
+        <h1 class="text-8xl">To Do List</h1>
+        <h1 class="text-8xl">Tasks</h1>
+    </div>
+
+    <div class="-translate-y-50 -translate-x-100 flex gap-20">
+        <input type="text" class="bg-white rounded-4xl w-70 h-20 text-3xl text-center outline-none" @bind="newTask"/>
+        <button @onclick="AddTask" class="cursor-pointer rounded-4xl w-70 h-20 bg-white text-3xl">Add</button>
+    </div>
+    
+    <ul class="absolute flex flex-col translate-y-20 translate-x-127 text-center">
+        <div class="overflow-scroll border-red-50 border-2 w-100 h-100 overflow-x-hidden scrollbar-none">
+            @for (int i=0; i<tasks.Count; i++)
+            {
+                <li class="text-4xl m-2">@tasks[i]</li>
+            }
+        </div>
+    </ul>
+
+</div>
+
+@code {
+    private string newTask = "";
+    private List<string> tasks = new List<string>();
+
+    void AddTask()
+    {
+        if (string.IsNullOrWhiteSpace(newTask))
+        {
+            return;
+        }
+
+        tasks.Add(newTask);
+        newTask = "";
+    }
+}
