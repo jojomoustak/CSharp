@@ -8,6 +8,8 @@
         <h1 class="text-8xl">To Do List</h1>
         <h1 class="text-8xl">Tasks</h1>
     </div>
+        <h1 class="text-8xl translate-y-70 absolute">Completed: @CountDone()</h1>
+
 
     <div class="-translate-y-50 -translate-x-100 flex gap-20">
         <input type="text" class="bg-white rounded-4xl w-70 h-20 text-3xl text-center outline-none" @bind="newTask"/>
@@ -16,9 +18,13 @@
     </div>
     
     <ul class="absolute flex flex-col translate-y-20 overflow-scroll translate-x-127 text-center w-100 h-100 overflow-x-hidden scrollbar-none">
-            @for (int i=0; i<tasks.Count; i++)
+            @foreach (TodoTask task in tasks)
             {
-                <li class="text-4xl m-2">@tasks[i].Name</li>
+                <div class="flex flex-row gap-2 translate-x-40">
+                    <li class="text-4xl m-2">@task.Name</li>
+                    <input type="checkbox" class="w-5" @bind="task.IsDone"/>
+                </div>
+
             }
     </ul>
 
@@ -45,4 +51,18 @@
     {
         tasks.Clear();
     }
+
+    int CountDone()
+    {
+        int count = 0;
+        foreach (TodoTask task in tasks)
+        {
+            if (task.IsDone == true)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
 }
