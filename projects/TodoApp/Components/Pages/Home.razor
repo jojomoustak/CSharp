@@ -18,7 +18,7 @@
     <ul class="absolute flex flex-col translate-y-20 overflow-scroll translate-x-127 text-center w-100 h-100 overflow-x-hidden scrollbar-none">
             @for (int i=0; i<tasks.Count; i++)
             {
-                <li class="text-4xl m-2">@tasks[i]</li>
+                <li class="text-4xl m-2">@tasks[i].Name</li>
             }
     </ul>
 
@@ -26,7 +26,7 @@
 
 @code {
     private string newTask = "";
-    private List<string> tasks = new List<string>();
+    private List<TodoTask> tasks = new List<TodoTask>();
 
     void AddTask()
     {
@@ -35,7 +35,9 @@
             return;
         }
 
-        tasks.Add(newTask);
+        TodoTask t = new TodoTask { Name = newTask , IsDone = false };
+
+        tasks.Add(t);
         newTask = "";
     }
 
